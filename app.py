@@ -18,6 +18,22 @@ CORS(app)
 # Store conversations in memory
 conversations = {}
 
+# Redirect /api/* to proper routes
+@app.route('/api/health')
+def api_health():
+    return health()
+
+@app.route('/api/init-profile', methods=['POST'])
+def api_init_profile():
+    return init_profile()
+
+@app.route('/api/chat', methods=['POST'])
+def api_chat():
+    return chat()
+
+# Redirect /api/* to Flask routes
+# API redirect routes handled above
+
 # Load core Deepsyke framework (UNIVERSAL - never changes)
 with open('deepsyke_core_rag.json', 'r') as f:
     DEEPSYKE_CORE = json.load(f)
